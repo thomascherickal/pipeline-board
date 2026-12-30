@@ -1,43 +1,58 @@
 # Pipeline Board
 
-Keep every job application on one board, from wishlist to offer. A free, offline, installable web app, and a companion to Chapter 7 of [RECRUITED](https://thomascherickal.com/recruited).
+Keep every job application on one board, from wishlist to offer. A free, offline, installable web app for job hunters juggling ten to sixty live applications, and a companion to Chapter 7 of [RECRUITED](https://thomascherickal.com/recruited). It opens on one question: what do I need to do today?
 
 **Use it:** <https://thomascherickal.github.io/pipeline-board/>
 
 ![Pipeline Board showing today's tasks with sample data](./docs/screenshots/desktop.webp)
 
-## What it does
+## Features
 
-- Opens on today's tasks: overdue, due today, gone quiet and no next step.
-- A six-column board. Move cards by dragging, by menu or by keyboard.
-- A card per job with an activity log, a saved copy of the job description and the day 3, 7, 14 follow-up rhythm.
-- Calendar reminders (.ics), CSV import and export, full backup and restore.
-- Six themes, from 360 pixels wide.
+- **Today:** what is overdue, due today, gone quiet or missing a next step.
+- **Board:** Wishlist, Applied, Screen, Interview, Offer, Closed. Drag, menu or keyboard moves, with Undo.
+- **Job cards:** details, a saved job description and a dated activity log.
+- **Follow-up rhythm:** day 3, 7 and 14, then close. It only suggests.
+- **Numbers:** reply rate, median days to first reply, where cards close.
+- **Files:** calendar (.ics) reminders, CSV import and export, full backup.
 
-## Run it
+## How to use it
 
-No build step and no runtime dependency. You need Node 20 or newer for the development tools.
+Add example jobs from the Sample Data tab, or press Add a job. Each morning, work down Today. The app cannot alert you while closed, so use the calendar file.
+
+## Privacy and offline
+
+Your data stays in your browser, in IndexedDB. There is no sign-in, no analytics and no cookies. Export a JSON backup from Your data and import it on another device. It works offline after one visit.
+
+## Themes
+
+Dark, Light, Playful, Professional, Artistic and Techno. Professional is the default.
+
+## AI assistant (optional)
+
+It works only with your own OpenRouter API key, never a subscription. Once used, it talks only to openrouter.ai.
+
+## Install
+
+- Chrome or Edge: choose Install app.
+- Android: browser menu, then Install app.
+- iPhone and iPad: Share, then Add to Home Screen.
+
+## Tech stack
+
+Plain JavaScript, no build step, IndexedDB and a service worker.
+
+## Run and test
+
+Node 20 or newer is needed for the tools.
 
 ```bash
 npm install
-npm start
+npm start      # local server
+npm test       # unit tests (100% coverage gate), then browser tests in Chrome
+npm run mutate # plants faults, checks tests catch them
 ```
 
-Then open the address it prints.
-
-## Test it
-
-```bash
-npm test
-```
-
-This checks file lengths, runs the unit and integration tests with a 100% coverage gate, then the browser tests (desktop, phone and tablet) in your installed Google Chrome. `npm run mutate` plants deliberate faults in the rules and checks that a test catches each one.
-
-After changing any shipped file, run `npm run precache` so the offline copy is refreshed.
-
-## Privacy promise
-
-No accounts, no analytics, no cookies and no tracking. Your data is stored only in your browser. The AI assistant is optional: it works only with your own OpenRouter key, talks only to openrouter.ai, and only once you use it. Otherwise the app asks the network for nothing but its own files, and a strict Content Security Policy enforces it. It never reads or posts to any job site, and never sends a message for you.
+After changing any shipped file, run `npm run precache` to refresh the offline copy.
 
 ## Licence
 
