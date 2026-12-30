@@ -5,6 +5,7 @@ import { boardScreen } from './board.js';
 import { cardScreen } from './card-screen.js';
 import { numbersScreen } from './numbers-screen.js';
 import { csvScreen } from './csv-screen.js';
+import { nice } from '../rules/dates.js';
 
 const card = {
   id: 'str',
@@ -18,6 +19,16 @@ const card = {
   createdAt: 'num', updatedAt: 'num', sample: { opt: 'bool' },
 };
 
+/** The Sample Data tab: every sample card, grouped by the stage it sits in. */
+const sampleView = {
+  sections: [
+    { collection: 'cards', title: 'Cards', groupBy: (c) => c.stage,
+      item: (c) => ({ title: `${c.company}, ${c.role}`,
+        lines: [[c.location, c.pay].filter(Boolean).join(', '), c.next ? `Next: ${c.next.text}, ${nice(c.next.date)}` : c.outcome && `Outcome: ${c.outcome}`, c.log.at(-1)?.text],
+        tags: [c.source] }) },
+  ],
+};
+
 export const app = {
   slug: 'pipeline-board',
   name: 'Pipeline Board',
@@ -28,6 +39,7 @@ export const app = {
   labels: { cards: 'cards' },
   repair,
   sample,
+  sampleView,
   explain: {
     what: "Pipeline Board keeps every job application on one board, from Wishlist to Offer, and tells you what to do next. It follows the follow-up rhythm from Chapter 7 of RECRUITED: a nudge on day 3, another on day 7, a last one on day 14, then stop.",
     steps: [

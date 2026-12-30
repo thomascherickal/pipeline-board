@@ -17,7 +17,7 @@ describe('edges', () => {
   it('imports a clean file with no warnings', async () => {
     await start('csv');
     await upload('Company,Role\nA,B');
-    expect($('.note')).toBeNull();
+    expect($('main .note')).toBeNull();
     expect(byText('Import 1 cards')).toBeDefined();
   });
   it('starts the app from main.js', async () => {

@@ -55,6 +55,6 @@ describe('regressions', () => {
   it('says how many CSV rows it could not fully read', async () => {
     await start('csv');
     await upload('Company,Stage,Next date\nA,Phone screen,03/02/2027');
-    expect($$('.note').map((n) => n.textContent)).toEqual([expect.stringContaining('1 rows have a stage'), expect.stringContaining('1 rows have a date')]);
+    expect($$('main .note').map((n) => n.textContent)).toEqual([expect.stringContaining('1 rows have a stage'), expect.stringContaining('1 rows have a date')]);
   });
 });

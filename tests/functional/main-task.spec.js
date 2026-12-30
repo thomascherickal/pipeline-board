@@ -21,6 +21,7 @@ const inDialog = async (page, name) => {
 };
 
 test('add a job, move it, log a message and work through Today using only the keyboard', async ({ page }) => {
+  await page.route('https://openrouter.ai/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } })); // tabbing may pass the assistant
   await page.clock.install({ time: new Date(2027, 0, 15, 9, 0, 0) });
   await page.goto('./#/');
   await hit(page, 'button', 'Add my first job');

@@ -65,7 +65,7 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='light'] .tally strong { font-size: 2.4rem; }
 [data-theme='light'] .col { border: 0; border-radius: 26px; box-shadow: inset 0 10px 0 var(--tone), 0 8px 22px rgb(0 0 0 / 0.1); padding-top: 1.2rem; }
 [data-theme='light'] .task { border-left: 0; }
-@media (min-width: 48rem) {
+@media (min-width: 48rem) and (max-width: 999.98px), (min-width: 73rem) {
   [data-theme='light'] .tally { grid-template-columns: repeat(4, 1fr); }
 }
 
@@ -141,7 +141,7 @@ fieldset.card > legend + * { clear: both; }
 :where([data-theme='artistic']) .card:nth-child(even) { border-bottom-color: var(--d2); }
 :where([data-theme='artistic']) .btn { border: 2px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--d2); }
 :where([data-theme='artistic']) .btn.primary { background: linear-gradient(110deg, var(--btn), var(--btn2)); }
-@media (min-width: 40rem) {
+@media (min-width: 40rem) and (max-width: 999.98px), (min-width: 65rem) {
   [data-theme='artistic'] .grid:not(.stats) > .card:first-child { grid-column: 1 / -1; }
 }
 [data-theme='artistic'] .banners .banner { border: 0; border-bottom: 5px solid var(--d2); border-radius: 8px 8px 0 0; }
@@ -175,6 +175,8 @@ fieldset.card > legend + * { clear: both; }
 [data-theme='techno'] .tally li { flex-direction: row-reverse; justify-content: space-between; border: 0; border-left: 6px solid var(--tone); border-radius: 0; background: linear-gradient(90deg, var(--surface2), var(--surface)); padding: 0.3rem 1rem; font-size: 0.95rem; }
 [data-theme='techno'] .tally strong { font-size: 1.5rem; }
 [data-theme='techno'] .col { border-radius: 0; border: 1px dashed var(--tone); }
-@media (min-width: 48rem) {
+@media (min-width: 48rem) and (max-width: 999.98px), (min-width: 73rem) {
   [data-theme='techno'] .tally { grid-template-columns: repeat(2, 1fr); }
 }
+/* The shared Sample Data cards set their own padding: keep the three dots clear of the title. */
+[data-theme='techno'] .sample-cards > .card { padding-top: 2.6rem; }

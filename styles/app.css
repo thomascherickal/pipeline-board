@@ -1,3 +1,4 @@
+/* From 1000px the docked assistant (22-25rem) narrows the page, so width rules there add about 25rem. */
 /* Wider than the shell's reading column: six board columns need the room. */
 main:has(.board), .top:has(~ main .board), .tabs:has(~ main .board), .banners:has(~ main .board), main:has(.board) ~ .foot { width: min(96rem, 100%); }
 
@@ -58,11 +59,11 @@ input[type='date'] { max-width: 100%; }
 .stats .card:nth-child(3) .figure { color: var(--good); }
 .stats .card:nth-child(4) .figure { color: var(--warn); }
 
-@media (min-width: 56rem) {
+@media (min-width: 56rem) and (max-width: 999.98px), (min-width: 81rem) {
   .card-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 /* Phones: one column at a time, chosen with tabs; moving is done with the Move menu. */
-@media (max-width: 43.99rem) {
+@media (max-width: 43.99rem), (min-width: 1000px) and (max-width: 68.99rem) {
   .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 0.75rem; }
   .stages .btn { padding-inline: 0.25rem; font-size: 0.95rem; overflow-wrap: normal; }
   .stages [aria-pressed='true'] { background: linear-gradient(110deg, var(--btn), var(--btn2)); border-color: var(--accent); color: var(--on-accent); }
