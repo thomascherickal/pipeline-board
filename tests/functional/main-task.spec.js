@@ -22,7 +22,7 @@ const inDialog = async (page, name) => {
 
 test('add a job, move it, log a message and work through Today using only the keyboard', async ({ page }) => {
   await page.clock.install({ time: new Date(2027, 0, 15, 9, 0, 0) });
-  await page.goto('./');
+  await page.goto('./#/');
   await hit(page, 'button', 'Add my first job');
   for (const [label, text] of [['Company', 'Northwind'], ['Role', 'Backend Engineer']]) {
     await tabTo(page, page.getByLabel(label, { exact: true }));
@@ -66,7 +66,7 @@ test('add a job, move it, log a message and work through Today using only the ke
 
 test('drags a card to another column', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'phones and tablets move with the Move menu or buttons');
-  await page.goto('./');
+  await page.goto('./#/');
   await page.getByRole('button', { name: 'Try sample data' }).click();
   await page.getByRole('link', { name: 'Board', exact: true }).click();
   await page.locator('[data-id="sample-0"]').dragTo(page.getByRole('region', { name: 'Screen' }).getByRole('heading', { level: 2 })); // the header: long sample columns run below the fold

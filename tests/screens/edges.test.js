@@ -24,7 +24,7 @@ describe('edges', () => {
     const booted = vi.fn();
     vi.doMock('../../src/boot.js', () => ({ boot: booted }));
     await import('../../src/main.js');
-    expect(booted).toHaveBeenCalledWith(expect.objectContaining({ slug: 'pipeline-board' }));
+    expect(booted).toHaveBeenCalledWith(expect.objectContaining({ slug: 'pipeline-board' }), { landing: 'explain' });
     vi.doUnmock('../../src/boot.js');
   });
 });

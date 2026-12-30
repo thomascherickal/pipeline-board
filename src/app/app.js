@@ -28,6 +28,17 @@ export const app = {
   labels: { cards: 'cards' },
   repair,
   sample,
+  explain: {
+    what: "Pipeline Board keeps every job application on one board, from Wishlist to Offer, and tells you what to do next. It follows the follow-up rhythm from Chapter 7 of RECRUITED: a nudge on day 3, another on day 7, a last one on day 14, then stop.",
+    steps: [
+      "Press Add a job and type the company and role. A card appears in Wishlist.",
+      "Move the card along the board as things happen: Applied, Screen, Interview, Offer or Closed.",
+      "Give each card a next step with a date, such as a follow-up message.",
+      "Each morning, open Today and work down the list: overdue first, then due today, then gone quiet.",
+      "Open Numbers to see where applications stall, and CSV to move your board in or out.",
+    ],
+    preview: "board",
+  },
   ai: {
     queries: [
       "Which of my applications need a follow-up today, and what should I write?",
