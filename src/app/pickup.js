@@ -21,6 +21,8 @@ export function grip(ctx, card, tile) {
       return ctx.announce(`Picked up ${card.company} in ${card.stage}. Left and right arrows move it, Enter drops it, Escape cancels.`);
     }
     const { stage } = column().dataset;
+    // Closing still needs an outcome, so the card waits at home until one is chosen.
+    if (stage === 'Closed') put(home);
     release();
     if (stage === card.stage) return ctx.announce('Put back.');
     return requestMove(ctx, card, stage, refocus);

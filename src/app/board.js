@@ -2,7 +2,7 @@ import { h, button } from '../core/dom.js';
 import { STAGES } from '../rules/card.js';
 import { choose } from '../ui/dialog.js';
 import { emptyState } from '../ui/empty.js';
-import { today, find, requestMove } from './change.js';
+import { today, find, requestMove, watchDay } from './change.js';
 import { grip } from './pickup.js';
 import { companyLink, nextLine, flagChip, daysText } from './parts.js';
 
@@ -30,6 +30,7 @@ function tile(ctx, card, now) {
 export function boardScreen(ctx) {
   const { cards } = ctx.store.data;
   const now = today(ctx);
+  watchDay(ctx);
   if (!cards.length) return [h('h1', null, 'Board'), emptyState(ctx, 'No cards yet', 'Six columns, from wishlist to closed. Add a job to begin.', 'Add my first job', () => ctx.go('card/new'))];
   ctx.stage ??= 'Applied';
   const inStage = (stage) => cards.filter((c) => c.stage === stage);

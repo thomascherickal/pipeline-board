@@ -2,7 +2,7 @@ import { h, button, field, select } from '../core/dom.js';
 import { nice } from '../rules/dates.js';
 import { TYPES } from '../rules/card.js';
 import { byDate } from '../rules/rhythm.js';
-import { today, change } from './change.js';
+import { today, change, draftOf, keep } from './change.js';
 import { logEntry, dateProblem } from './follow-up.js';
 
 const WORDS = Object.fromEntries(TYPES);
@@ -24,13 +24,17 @@ function entry(ctx, card, item, flush) {
 }
 
 export function activity(ctx, card, flush) {
-  const kind = select('wrote', TYPES);
-  const when = h('input', { type: 'date', value: today(ctx) });
-  const text = h('textarea', { rows: 2 });
+  const draft = draftOf(ctx, card.id);
+  const kind = keep(draft, 'kind', select('wrote', TYPES));
+  const when = keep(draft, 'on', h('input', { type: 'date', value: today(ctx) }));
+  const text = keep(draft, 'details', h('textarea', { rows: 2 }));
   const add = async () => {
     const problem = dateProblem(kind.value, when.value, today(ctx));
     if (problem) return ctx.toast(problem);
     await flush();
+    delete draft.kind;
+    delete draft.on;
+    delete draft.details;
     return logEntry(ctx, card.id, kind.value, when.value, text.value.trim());
   };
   return h('section', { class: 'card' }, h('h2', null, 'Activity'),

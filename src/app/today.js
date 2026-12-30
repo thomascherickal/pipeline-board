@@ -3,7 +3,7 @@ import { nice } from '../rules/dates.js';
 import { hasNext, isOpen } from '../rules/card.js';
 import { todayLists } from '../rules/today.js';
 import { emptyState } from '../ui/empty.js';
-import { today, tomorrow } from './change.js';
+import { today, tomorrow, watchDay } from './change.js';
 import { done } from './follow-up.js';
 import { companyLink, nextLine, flagChip, daysText, icsButton, alertNote } from './parts.js';
 
@@ -23,6 +23,7 @@ const row = (ctx, card, now) => {
 export function todayScreen(ctx) {
   const { cards } = ctx.store.data;
   const now = today(ctx);
+  watchDay(ctx);
   const title = h('h1', null, 'What do I need to do today?');
   if (!cards.length) return [title, emptyState(ctx, 'Your board is empty', 'Add one job you have applied for, or want to. A company and a role are enough to start.', 'Add my first job', () => ctx.go('card/new'))];
   const lists = todayLists(cards, now);

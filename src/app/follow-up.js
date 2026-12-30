@@ -28,7 +28,7 @@ export function askNext(ctx, id, { title, text, date, hint }) {
 }
 
 export function askClose(ctx, card) {
-  choose('Day 14 has passed', h('p', null, `No reply from ${card.company}. Close the card, or keep it open without another follow-up.`),
+  choose('That was the last follow-up', h('p', null, `No reply from ${card.company}. Close the card, or keep it open without another follow-up.`),
     (close) => [button('Close as No reply', () => {
       close();
       change(ctx, card.id, (c) => moveCard(c, 'Closed', today(ctx), 'No reply'), `Closed ${card.company}.`);

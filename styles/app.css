@@ -51,7 +51,9 @@ input[type='date'] { max-width: 100%; }
 
 .stat h2 { font-size: 1rem; color: var(--muted); }
 .figure { font-size: clamp(2.5rem, 9vw, 3.5rem); font-weight: 800; color: var(--accent); margin: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.figure.small { font-size: 1.7rem; overflow-wrap: normal; }
+.figure.small { font-size: clamp(1.15rem, 5.2vw, 1.7rem); overflow-wrap: normal; }
+/* The shell lets text break anywhere, which splits "Undo" in a narrow toast. */
+.toast .btn { flex: none; overflow-wrap: normal; }
 .stats .card:nth-child(2) .figure { color: var(--accent2); }
 .stats .card:nth-child(3) .figure { color: var(--good); }
 .stats .card:nth-child(4) .figure { color: var(--warn); }

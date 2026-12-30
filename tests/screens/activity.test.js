@@ -44,7 +44,7 @@ describe('activity', () => {
   it('suggests closing after day 14 and closes as No reply', async () => {
     const ctx = await start('card/a', { cards: [make({ log: [entry('wrote', '2027-01-01')] })] });
     await log('wrote', '2027-01-15');
-    expect($('dialog').textContent).toContain('Day 14 has passed');
+    expect($('dialog').textContent).toContain('That was the last follow-up');
     await answer('Cancel');
     await press('Close as No reply');
     await answer('Close as No reply');

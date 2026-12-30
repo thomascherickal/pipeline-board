@@ -9,7 +9,7 @@ function matcher(ctx, [header, ...rows]) {
   const mapping = guessMapping(header);
   const preview = h('div', { class: 'stack', 'aria-live': 'polite' });
   const draw = () => {
-    const { cards, skipped } = rowsToCards(rows, mapping, newId, ctx.now());
+    const { cards, skipped, stages, dates } = rowsToCards(rows, mapping, newId, ctx.now());
     const twins = cards.filter((c) => duplicateOf(ctx.store.data.cards, c)).length;
     const add = async () => {
       const ids = new Set(cards.map((c) => c.id));
@@ -26,6 +26,8 @@ function matcher(ctx, [header, ...rows]) {
         h('thead', null, h('tr', null, ['Company', 'Role', 'Stage'].map((t) => h('th', null, t)))),
         h('tbody', null, cards.slice(0, 5).map((c) => h('tr', null, [c.company, c.role, c.stage].map((v) => h('td', null, v))))))),
       skipped ? h('p', { class: 'note warn' }, `${skipped} rows have no company or role and will be skipped.`) : null,
+      stages ? h('p', { class: 'note warn' }, `${stages} rows have a stage this app does not know and will go to Wishlist.`) : null,
+      dates ? h('p', { class: 'note warn' }, `${dates} rows have a date that is not written as YYYY-MM-DD and will be left out.`) : null,
       twins ? h('p', { class: 'note warn' }, `${twins} of these match an open card with the same company and role.`) : null,
       button(`Import ${cards.length} cards`, add, 'primary', { disabled: !cards.length }));
   };

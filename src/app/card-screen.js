@@ -23,6 +23,8 @@ function details(ctx, card) {
     // Leaving the screen saves too: redraw whatever is showing now with the new text.
     if (ctx.win.location.hash !== `#/card/${card.id}`) ctx.rerender();
   });
+  ctx.flush = auto.flush;
+  ctx.onLeave(() => { ctx.flush = null; });
   const touch = () => { saved.textContent = 'Saving'; auto.touch(); };
   const section = h('section', { class: 'card' },
     h('div', { class: 'row spread' }, h('h2', null, 'Details'), saved), cardFields(draft, touch));

@@ -47,14 +47,20 @@ function toCard(get, id, now) {
   return card;
 }
 
-/** Turns data rows into cards. Rows with neither a company nor a role are skipped and counted. */
+const DATES = ['nextDate', 'since', 'appliedOn'];
+
+/** Turns data rows into cards, counting values it could not read. Rows with neither a company nor a role are skipped and counted. */
 export function rowsToCards(rows, mapping, makeId, now) {
   const cards = [];
   let skipped = 0;
+  let stages = 0;
+  let dates = 0;
   for (const row of rows) {
     const get = (key) => unguard((row[mapping[key]] ?? '').trim());
-    if (get('company') || get('role')) cards.push(toCard(get, makeId(), now));
-    else skipped += 1;
+    if (!get('company') && !get('role')) { skipped += 1; continue; }
+    cards.push(toCard(get, makeId(), now));
+    if (get('stage') && !oneOf(STAGES, get('stage'))) stages += 1;
+    if (DATES.some((key) => get(key) && !valid(get(key)))) dates += 1;
   }
-  return { cards, skipped };
+  return { cards, skipped, stages, dates };
 }

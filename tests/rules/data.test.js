@@ -74,6 +74,7 @@ describe('csv', () => {
     expect(cards[0]).toMatchObject({ stage: 'Applied', history: [{ stage: 'Applied', date: '2027-01-03' }], next: { text: 'Follow up', date: '2027-01-20' } });
     expect([cards[1].stage, cards[1].outcome, cards[1].next]).toEqual(['Closed', 'No reply', null]);
     expect(cards[2].stage).toBe('Wishlist');
+    expect(rowsToCards(rows, mapping, () => 'x', born)).toMatchObject({ stages: 1, dates: 1 });
   });
 });
 
