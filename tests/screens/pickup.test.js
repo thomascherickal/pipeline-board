@@ -51,6 +51,6 @@ describe('keyboard moves', () => {
     grip().click();
     await answer('Rejected');
     expect([card(ctx, 'sample-0').stage, card(ctx, 'sample-0').outcome]).toEqual(['Closed', 'Rejected']);
-    await press('Closed 3');
+    await press('Closed 16');
   });
 });

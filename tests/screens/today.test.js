@@ -15,7 +15,7 @@ describe('today screen', () => {
     ctx.rerender();
     await press('Try sample data');
     expect($('h1').textContent).toBe('What do I need to do today?');
-    expect($$('.group h2').map((e) => e.textContent)).toEqual(['Overdue (1)', 'Due today (1)', 'Gone quiet (2)', 'No next step (1)']);
+    expect($$('.group h2').map((e) => e.textContent)).toEqual(['Overdue (5)', 'Due today (10)', 'Gone quiet (11)', 'No next step (10)']);
     await press('Add a job');
     expect(ctx.win.location.hash).toBe('#/card/new');
   });

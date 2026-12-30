@@ -18,11 +18,11 @@ describe('board', () => {
   });
   it('shows six counted columns and switches the column on phones', async () => {
     const ctx = await start('board', { sample: true });
-    expect($$('.col h2').map((e) => e.textContent)).toEqual(['Wishlist 1', 'Applied 3', 'Screen 1', 'Interview 1', 'Offer 1', 'Closed 2']);
+    expect($$('.col h2').map((e) => e.textContent)).toEqual(['Wishlist 13', 'Applied 25', 'Screen 16', 'Interview 15', 'Offer 6', 'Closed 15']);
     expect(column('Applied').classList.contains('active')).toBe(true);
-    await press('Screen 1');
+    await press('Screen 16');
     expect(column('Screen').classList.contains('active')).toBe(true);
-    expect(document.activeElement.textContent).toBe('Screen 1');
+    expect(document.activeElement.textContent).toBe('Screen 16');
     await press('Add a job');
     expect(ctx.win.location.hash).toBe('#/card/new');
   });

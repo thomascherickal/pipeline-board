@@ -11,7 +11,7 @@ describe('numbers', () => {
   });
   it('shows the four figures, or says what is missing', async () => {
     const ctx = await start('numbers', { sample: true });
-    expect($$('.figure').map((e) => e.textContent)).toEqual(['1', '63%', '4', 'Applied']);
+    expect($$('.figure').map((e) => e.textContent)).toEqual(['8', '51%', '3', 'Interview']);
     await ctx.store.update((d) => { d.cards = d.cards.filter((c) => c.id === 'sample-4'); });
     ctx.rerender();
     expect($$('.figure').map((e) => e.textContent)).toEqual(['0', 'Not yet', 'Not yet', 'Not yet']);
@@ -46,10 +46,10 @@ describe('csv', () => {
     type(company, '0', 'change');
     type(role, '1', 'change');
     await press('Import 2 cards');
-    expect([ctx.store.data.cards.length, ctx.win.location.hash]).toEqual([11, '#/board']);
+    expect([ctx.store.data.cards.length, ctx.win.location.hash]).toEqual([92, '#/board']);
     expect(toast()).toContain('2 cards imported.');
     await press('Undo');
     await settle();
-    expect(ctx.store.data.cards).toHaveLength(9);
+    expect(ctx.store.data.cards).toHaveLength(90);
   });
 });

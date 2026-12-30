@@ -21,7 +21,7 @@ Choose "Try sample data" to look around, or add your first job. Log what you sen
 
 ## Privacy and offline use
 
-Your applications stay in your browser on your device. There is no account, no analytics, no cookies and no AI, and the app never reads or posts to any job site. After one visit it works without a connection. Export a backup from "Your data" whenever you like.
+Your applications stay in your browser on your device. There is no account, no analytics and no cookies, and the app never reads or posts to any job site. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. After one visit it works without a connection. Export a backup from "Your data" whenever you like.
 
 ## Install it
 

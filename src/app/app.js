@@ -28,6 +28,20 @@ export const app = {
   labels: { cards: 'cards' },
   repair,
   sample,
+  ai: {
+    queries: [
+      "Which of my applications need a follow-up today, and what should I write?",
+      "Draft a short day-3 follow-up message for a role I applied to last week.",
+      "Which stage do most of my applications stall at, and why might that be?",
+      "How should I prioritise my wishlist jobs this week?",
+      "Write a polite day-14 last follow-up that leaves the door open.",
+      "What should I do after an interview to keep a card moving?",
+      "How many active applications is a healthy number to manage at once?",
+      "Turn my rejected cards into three lessons for the next round.",
+      "What is a good next step for a job that has gone quiet for ten days?",
+      "Summarise my board in three sentences I could share with a mentor.",
+    ],
+  },
   routes: [
     { path: '', label: 'Today', render: todayScreen },
     { path: 'board', label: 'Board', render: boardScreen },

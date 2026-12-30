@@ -69,6 +69,6 @@ test('drags a card to another column', async ({ page }, info) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Try sample data' }).click();
   await page.getByRole('link', { name: 'Board', exact: true }).click();
-  await page.locator('[data-id="sample-0"]').dragTo(page.getByRole('region', { name: 'Screen' }));
+  await page.locator('[data-id="sample-0"]').dragTo(page.getByRole('region', { name: 'Screen' }).getByRole('heading', { level: 2 })); // the header: long sample columns run below the fold
   await expect(page.getByRole('region', { name: 'Screen' })).toContainText('Northwind Labs');
 });

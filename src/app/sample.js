@@ -1,8 +1,11 @@
 import { newCard } from '../rules/card.js';
 import { dayOf, addDays } from '../rules/dates.js';
+import { EARLY } from './sample-jobs-early.js';
+import { INTERVIEWING } from './sample-jobs-interviewing.js';
+import { CLOSED } from './sample-jobs-closed.js';
 
 // [company, role, source, location, pay, [stage, days ago]..., log [type, days ago, text]..., next [text, days ahead]]
-const ROWS = [
+const FIRST = [
   ['Northwind Labs', 'Backend Engineer', 'Applied', 'Remote', '₹35-45 lakh', [['Applied', 6]], [['wrote', 5, 'Applied through their careers page.']], ['Follow up with Priya', -1]],
   ['Kestrel Health', 'Platform Engineer', 'Referral', 'Bengaluru', '₹48-55 lakh', [['Applied', 20], ['Screen', 12], ['Interview', 4]], [['replied', 14, 'Screen booked.'], ['call', 2, 'System design round.']], ['Send a thank-you note', 0]],
   ['Harbor Analytics', 'Data Engineer', 'Recruiter', 'Remote', '', [['Applied', 15], ['Screen', 11]], [['replied', 12, ''], ['wrote', 9, 'Sent my availability.']]],
@@ -13,6 +16,7 @@ const ROWS = [
   ['Tidewater Bank', 'DevOps Engineer', 'Recruiter', 'Mumbai', '', [['Applied', 40], ['Interview', 22], ['Closed', 8, 'Rejected']], [['replied', 34, '']]],
   ['Fennel Works', 'Cloud Engineer', 'Applied', 'Remote', '', [['Applied', 45], ['Closed', 21, 'No reply']], [['wrote', 45, '']]],
 ];
+const ROWS = [...FIRST, ...EARLY, ...INTERVIEWING, ...CLOSED];
 
 export function sample(now) {
   const ago = (n) => addDays(dayOf(now), -n);
