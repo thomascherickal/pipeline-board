@@ -26,6 +26,10 @@ describe('numbers', () => {
     const n = numbers([applied('a', '2027-01-11'), applied('b', '2027-01-10'), applied('c', '2027-01-16'), make('w', {})], '2027-01-15');
     expect(n).toEqual({ week: 1, applied: 3, replyRate: null, medianDays: null, closing: null });
   });
+  it('shows the reply rate from exactly five applied cards, not four', () => {
+    const many = (n) => Array.from({ length: n }, (_, i) => applied(`c${i}`, '2027-01-01'));
+    expect([numbers(many(4), '2027-01-15').replyRate, numbers(many(5), '2027-01-15').replyRate]).toEqual([null, 0]);
+  });
   it('takes the median of days to the first reply after applying', () => {
     const cards = [applied('a', '2027-01-01', ['2027-01-09', '2027-01-03']), applied('b', '2027-01-01', ['2027-01-05']),
       applied('c', '2027-01-01', ['2027-01-11']), applied('d', '2027-01-05', ['2027-01-02']), applied('e', '2027-01-15')];

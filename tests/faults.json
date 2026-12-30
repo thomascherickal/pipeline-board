@@ -1,0 +1,19 @@
+[
+  ["src/rules/rhythm.js", "OFFSETS = [3, 7, 14]", "OFFSETS = [3, 7, 15]"],
+  ["src/rules/rhythm.js", "n >= sent.length - 1", "n >= sent.length - 2"],
+  ["src/rules/rhythm.js", "date > last && date >= today", "date > last"],
+  ["src/rules/rhythm.js", "e.type === 'replied'", "e.type === 'note'"],
+  ["src/rules/quiet.js", "days >= 14", "days > 14"],
+  ["src/rules/quiet.js", "days >= 7", "days > 7"],
+  ["src/rules/quiet.js", "['wrote', 'replied', 'call']", "['wrote', 'replied', 'call', 'note']"],
+  ["src/rules/quiet.js", "card.next.date >= today", "card.next.date > today"],
+  ["src/rules/quiet.js", "['Applied', 'Screen', 'Interview']", "['Wishlist', 'Applied', 'Screen', 'Interview']"],
+  ["src/rules/dates.js", "/ 86400000", "/ 86000000 - 0.6"],
+  ["src/rules/today.js", "next < today", "next <= today"],
+  ["src/rules/numbers.js", "applied.length >= 5", "applied.length >= 4"],
+  ["src/rules/numbers.js", "replied.length * 100", "replied.length * 101"],
+  ["src/rules/card.js", "next: closed ? null : card.next", "next: card.next"],
+  ["src/rules/csv.js", "/^[=+\\-@]/", "/^[=+@]/"],
+  ["src/rules/ics.js", "T090000", "T090000Z"],
+  ["src/rules/ics.js", "used + bytes > 75", "used + bytes > 76"]
+]

@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { newCard } from '../../src/rules/card.js';
-import { start, go, $, $$, upload, byText } from './helpers.js';
+import { start, go, $, $$, upload, byText, settle } from './helpers.js';
 
 afterEach(() => vi.useRealTimers());
 const born = new Date(2027, 0, 14).getTime();
@@ -26,5 +26,15 @@ describe('edges', () => {
     await import('../../src/main.js');
     expect(booted).toHaveBeenCalledWith(expect.objectContaining({ slug: 'pipeline-board' }));
     vi.doUnmock('../../src/boot.js');
+  });
+});
+
+describe('focus', () => {
+  it('returns to the screen after a change redraws it', async () => {
+    const ctx = await start('', { sample: true });
+    byText('Move to tomorrow: Northwind Labs').focus();
+    byText('Move to tomorrow: Northwind Labs').click();
+    await settle();
+    expect(document.activeElement).toBe(ctx.shell.main);
   });
 });

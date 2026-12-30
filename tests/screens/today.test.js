@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { newCard } from '../../src/rules/card.js';
-import { start, $, $$, press, answer, settle, labelled, type, toast, card, byText } from './helpers.js';
+import { start, $, $$, press, answer, settle, labelled, type, card, byText } from './helpers.js';
 
 afterEach(() => vi.useRealTimers());
 const born = new Date(2027, 0, 1).getTime();
@@ -29,7 +29,7 @@ describe('today screen', () => {
     expect(dialog.textContent).toContain('Suggested: day 7, Sun 17 Jan');
     type(labelled('Next step', dialog), ' ');
     await answer('Save next step');
-    expect(toast()).toContain('a few words and a date');
+    expect($('dialog [role="alert"]').textContent).toContain('a few words and a date');
     type(labelled('Next step', dialog), 'Chase Priya');
     await answer('Save next step');
     expect($('dialog')).toBeNull();

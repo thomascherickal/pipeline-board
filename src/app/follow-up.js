@@ -1,9 +1,9 @@
-import { h, button, field } from '../core/dom.js';
+import { h, button, field, fill } from '../core/dom.js';
 import { valid, addDays, nice } from '../rules/dates.js';
 import { suggest } from '../rules/rhythm.js';
-import { TYPES, hasNext } from '../rules/card.js';
+import { TYPES, hasNext, moveCard } from '../rules/card.js';
 import { choose } from '../ui/dialog.js';
-import { change, find, today, setNext, requestMove, newEntry } from './change.js';
+import { change, find, today, setNext, newEntry } from './change.js';
 
 const WORDS = Object.fromEntries(TYPES);
 
@@ -17,9 +17,11 @@ export function dateProblem(type, date, now) {
 export function askNext(ctx, id, { title, text, date, hint }) {
   const what = h('input', { value: text, autocomplete: 'off' });
   const when = h('input', { type: 'date', value: date });
-  const body = h('div', null, hint ? h('p', null, hint) : null, field('Next step', what), field('Date', when));
+  // The toast area sits behind a modal dialog, so the problem is shown inside it.
+  const problem = h('p', { class: 'bad', role: 'alert' });
+  const body = h('div', null, hint ? h('p', null, hint) : null, field('Next step', what), field('Date', when), problem);
   choose(title, body, (close) => [button('Save next step', () => {
-    if (!what.value.trim() || !valid(when.value)) return ctx.toast('Give the next step a few words and a date.');
+    if (!what.value.trim() || !valid(when.value)) return fill(problem, 'Give the next step a few words and a date.');
     close();
     return setNext(ctx, id, { text: what.value.trim(), date: when.value }, 'Next step saved.');
   }, 'primary')]);
@@ -29,7 +31,7 @@ export function askClose(ctx, card) {
   choose('Day 14 has passed', h('p', null, `No reply from ${card.company}. Close the card, or keep it open without another follow-up.`),
     (close) => [button('Close as No reply', () => {
       close();
-      change(ctx, card.id, (c) => ({ ...c, stage: 'Closed', outcome: 'No reply', next: null, history: [...c.history, { stage: 'Closed', date: today(ctx), outcome: 'No reply' }] }), `Closed ${card.company}.`);
+      change(ctx, card.id, (c) => moveCard(c, 'Closed', today(ctx), 'No reply'), `Closed ${card.company}.`);
     }, 'primary')]);
 }
 
@@ -45,6 +47,8 @@ export async function logEntry(ctx, id, type, date, text) {
   if (type === 'replied') askNext(ctx, id, { title: 'They replied. What is next?', text: 'Reply to them', date: addDays(now, 1) });
   if (type !== 'wrote') return;
   const idea = suggest(card, now);
+  // A message back-dated to before their last reply leaves nothing waiting.
+  if (!idea) return;
   if (idea.close) return askClose(ctx, card);
   askNext(ctx, id, { title: 'Set your follow-up', text: 'Follow up', date: idea.date, hint: `Suggested: day ${idea.day}, ${nice(idea.date)}.` });
 }

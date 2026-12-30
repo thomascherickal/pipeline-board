@@ -35,6 +35,12 @@ describe('activity', () => {
     await log('note', '2027-01-15');
     expect(card(ctx, 'a').next.text).toBe('Reply to them');
   });
+  it('asks nothing for a message back-dated to before their reply', async () => {
+    const ctx = await start('card/a', { cards: [make({ log: [entry('replied', '2027-01-12')] })] });
+    await log('wrote', '2027-01-10');
+    expect($('dialog')).toBeNull();
+    expect(card(ctx, 'a').log).toHaveLength(2);
+  });
   it('suggests closing after day 14 and closes as No reply', async () => {
     const ctx = await start('card/a', { cards: [make({ log: [entry('wrote', '2027-01-01')] })] });
     await log('wrote', '2027-01-15');

@@ -7,6 +7,12 @@ import { choose } from '../ui/dialog.js';
 export const today = (ctx) => dayOf(ctx.now());
 export const find = (ctx, id) => ctx.store.data.cards.find((c) => c.id === id);
 
+/** Redrawing drops keyboard focus, so put it back at the start of the screen. */
+export function redraw(ctx) {
+  ctx.rerender();
+  if (document.activeElement === document.body) ctx.shell.main.focus({ preventScroll: true });
+}
+
 const replace = (ctx, id, make) => ctx.store.update((d) => {
   const i = d.cards.findIndex((c) => c.id === id);
   if (i >= 0) d.cards[i] = { ...make(d.cards[i]), updatedAt: ctx.now() };
@@ -17,10 +23,10 @@ export async function change(ctx, id, edit, message) {
   const before = structuredClone(find(ctx, id));
   if (!before) return;
   await replace(ctx, id, edit);
-  ctx.rerender();
+  redraw(ctx);
   ctx.toast(message, async () => {
     await replace(ctx, id, () => before);
-    ctx.rerender();
+    redraw(ctx);
   });
 }
 
